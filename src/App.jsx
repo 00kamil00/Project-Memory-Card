@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './styles/App.css'
+import { Board } from './components/Board'
 
 function App() {
     const [cards, setCards] = useState([{
@@ -25,7 +26,7 @@ function App() {
 ])
 
     return (
-        <h1>Project: Memory Card</h1>
+        <Board cards={cards} />
     )
 }
 
