@@ -25,10 +25,21 @@ function App() {
     },
 ])
 
+const [score, setScore] = useState(0)
+const [bestScore, setBestScore] = useState(0)
+
 function handleCardClick(id) {
     const clickedCard = cards.find((card) => card.id === id)
     if (clickedCard.isClicked) {
         console.log('przegrana')
+        if (score > bestScore) {
+            setBestScore(score)
+        }
+        setScore(0)
+        const resetCards = cards.map((card) => (
+            {...card, isClicked: false}
+        ))
+        setCards(shuffleArray(resetCards))
     } else {
         console.log('grasz dalej')
         const updatedCards = cards.map((card) => {
@@ -38,7 +49,20 @@ function handleCardClick(id) {
                 return card
             }
         })
-        setCards(shuffleArray(updatedCards))
+        const newScore = score + 1
+        setScore(newScore)
+        if (newScore === cards.length) {
+            setScore(0)
+            const resetCards = cards.map((card) => (
+                {...card, isClicked: false}
+            ))
+            setCards(shuffleArray(resetCards))
+        } else {
+            setCards(shuffleArray(updatedCards))
+        }
+        if (newScore > bestScore) {
+            setBestScore(newScore)
+        }
     }
 }
 
