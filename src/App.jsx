@@ -26,7 +26,19 @@ function App() {
 ])
 
 function handleCardClick(id) {
-    console.log(id)
+    const clickedCard = cards.find((card) => card.id === id)
+    if (clickedCard.isClicked) {
+        console.log('przegrana')
+    } else {
+        console.log('grasz dalej')
+        setCards(cards.map((card) => {
+            if (card.id === id) {
+                return {...card, isClicked: true }
+            } else {
+                return card
+            }
+        }))
+    }
 }
 
     return (
