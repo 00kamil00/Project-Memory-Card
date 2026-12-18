@@ -1,6 +1,6 @@
-function Card({ id, name }) {
+function Card({ id, name, cardClick }) {
     return (
-        <div>
+        <div onClick={() => cardClick(id)}>
             <h1>{name}</h1>
             <h3>{id}</h3>
         </div>

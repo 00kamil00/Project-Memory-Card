@@ -25,8 +25,12 @@ function App() {
     },
 ])
 
+function handleCardClick(id) {
+    console.log(id)
+}
+
     return (
-        <Board cards={cards} />
+        <Board cards={cards} cardClick={handleCardClick}/>
     )
 }
 
