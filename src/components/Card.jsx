@@ -1,8 +1,10 @@
 function Card({ id, name, cardClick }) {
     return (
-        <div onClick={() => cardClick(id)}>
-            <h1>{name}</h1>
-            <h3>{id}</h3>
+        <div className="card" onClick={() => cardClick(id)}>
+            <div className="card-img-container"></div>
+            <div className="card-info">
+                <h1>{name}</h1>
+            </div>
         </div>
     )
 }

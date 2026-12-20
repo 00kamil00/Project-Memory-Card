@@ -23,6 +23,46 @@ function App() {
         id: '4',
         isClicked: false
     },
+    {
+        name: 'card5',
+        id: '5',
+        isClicked: false
+    },
+    {
+        name: 'card6',
+        id: '6',
+        isClicked: false
+    },
+    {
+        name: 'card7',
+        id: '7',
+        isClicked: false
+    },
+    {
+        name: 'card8',
+        id: '8',
+        isClicked: false
+    },
+    {
+        name: 'card9',
+        id: '9',
+        isClicked: false
+    },
+    {
+        name: 'card10',
+        id: '10',
+        isClicked: false
+    },
+    {
+        name: 'card11',
+        id: '11',
+        isClicked: false
+    },
+    {
+        name: 'card12',
+        id: '12',
+        isClicked: false
+    },
 ])
 
 const [score, setScore] = useState(0)
@@ -78,7 +118,10 @@ function shuffleArray(array) {
 }
 
     return (
-        <Board cards={cards} cardClick={handleCardClick}/>
+        <>
+            <header></header>
+            <Board cards={cards} cardClick={handleCardClick}/>
+        </>
     )
 }
 

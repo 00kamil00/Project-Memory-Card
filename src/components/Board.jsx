@@ -2,7 +2,7 @@ import { Card } from './Card'
 
 function Board({ cards, cardClick }) {
     return (
-        <div>
+        <div className='card-board'>
             {cards.map((card) => (
                 <Card key={card.id} id={card.id} name={card.name} cardClick={cardClick}/>
             ))}
