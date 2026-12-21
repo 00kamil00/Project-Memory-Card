@@ -119,7 +119,9 @@ function shuffleArray(array) {
 
     return (
         <>
-            <header></header>
+            <header>
+                <h1>Memory Card</h1>
+            </header>
             <Board cards={cards} cardClick={handleCardClick}/>
         </>
     )
