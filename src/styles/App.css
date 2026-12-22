@@ -5,8 +5,8 @@ header {
     padding-left: 25px;
     font-size: 1.1rem;
 
-    background-color: #1B1F1A;
-    color: #8CB31D;
+    background-color: #14213d;
+    color: #e5e5e5;
 }
 
 .card-board {
@@ -19,24 +19,31 @@ header {
     gap: 15px;
     padding: 10px;
 
-    background-color: #2D3F0E;
+    background-color: #e5e5e5;
 }
 
 .card {
-    border: 3px solid #1B1F1A;
+    border: 3px solid #14213d;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    background-color: #8CB31D;
+    background-color: #d1d1d1;
 }
 
 .card-img-container {
-    border: 1px solid black;
+    border: 5px solid #14213d;
+    border-radius: 10px;
     height: 150px;
     width: 150px;
     margin: 20px;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .card-info {

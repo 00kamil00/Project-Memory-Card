@@ -1,72 +1,33 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './styles/App.css'
 import { Board } from './components/Board'
 
 function App() {
-    const [cards, setCards] = useState([{
-        name: 'card1',
-        id: '1',
-        isClicked: false
-    },
-    {
-        name: 'card2',
-        id: '2',
-        isClicked: false
-    },
-    {
-        name: 'card3',
-        id: '3',
-        isClicked: false
-    },
-    {
-        name: 'card4',
-        id: '4',
-        isClicked: false
-    },
-    {
-        name: 'card5',
-        id: '5',
-        isClicked: false
-    },
-    {
-        name: 'card6',
-        id: '6',
-        isClicked: false
-    },
-    {
-        name: 'card7',
-        id: '7',
-        isClicked: false
-    },
-    {
-        name: 'card8',
-        id: '8',
-        isClicked: false
-    },
-    {
-        name: 'card9',
-        id: '9',
-        isClicked: false
-    },
-    {
-        name: 'card10',
-        id: '10',
-        isClicked: false
-    },
-    {
-        name: 'card11',
-        id: '11',
-        isClicked: false
-    },
-    {
-        name: 'card12',
-        id: '12',
-        isClicked: false
-    },
-])
+    const [cards, setCards] = useState([])
 
 const [score, setScore] = useState(0)
 const [bestScore, setBestScore] = useState(0)
+
+useEffect(() => {
+    async function fetchCards() {
+        const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=12')
+        const data = await response.json()
+        const cardsData = await Promise.all(data.results.map(async (pokemon) => {
+            const res = await fetch(pokemon.url)
+            const details = await res.json()
+            return {
+                id: details.id,
+                name: details.name,
+                image: details.sprites.front_default,
+                isClicked: false
+            }
+        }))
+        setCards(cardsData)
+        console.log(cardsData)
+    }
+    fetchCards()
+}, [])
+
 
 function handleCardClick(id) {
     const clickedCard = cards.find((card) => card.id === id)
