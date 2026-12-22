@@ -32,7 +32,6 @@ useEffect(() => {
 function handleCardClick(id) {
     const clickedCard = cards.find((card) => card.id === id)
     if (clickedCard.isClicked) {
-        console.log('przegrana')
         if (score > bestScore) {
             setBestScore(score)
         }
@@ -42,7 +41,6 @@ function handleCardClick(id) {
         ))
         setCards(shuffleArray(resetCards))
     } else {
-        console.log('grasz dalej')
         const updatedCards = cards.map((card) => {
             if (card.id === id) {
                 return {...card, isClicked: true }
@@ -82,6 +80,10 @@ function shuffleArray(array) {
         <>
             <header>
                 <h1>Memory Card</h1>
+                <div className='score-board'>
+                    <p>Score: {score}</p>
+                    <p>Best score: {bestScore}</p>
+                </div>
             </header>
             <Board cards={cards} cardClick={handleCardClick}/>
         </>
